@@ -1,0 +1,430 @@
+// Party Sync client.
+// 1. Syncs this phone's clock to the server's clock (NTP-style pings).
+// 2. Downloads and decodes the current song.
+// 3. Plays it so the sound comes out of the speaker at the agreed server time.
+'use strict';
+
+const $ = (id) => document.getElementById(id);
+const show = (id) => {
+  for (const s of document.querySelectorAll('.screen')) s.classList.add('hidden');
+  $(id).classList.remove('hidden');
+};
+const fmt = (s) => {
+  s = Math.max(0, Math.floor(s || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+};
+
+// ------------------------------------------------------------------ state
+const params = new URLSearchParams(location.search);
+const roomCode = (params.get('room') || '').toUpperCase();
+const hostToken = roomCode ? store.get(`ps-host-${roomCode}`) : null;
+
+let ws = null;
+let role = 'guest';
+let ctx = null;
+let master = null;          // master GainNode
+let track = null;           // { id, name, url }
+let buffer = null;          // decoded AudioBuffer for track
+let loadingId = null;       // track id currently downloading
+let playback = { playing: false, pos: 0 };
+let voice = null;           // { src, gain, startServer, when }
+let adjustMs = Number(store.get('ps-adjust') || 0);
+let wakeLock = null;
+let reconnectDelay = 500;
+
+// ------------------------------------------------------------------ clock sync
+// offset = serverTime - performance.now(), estimated from the pings with the
+// lowest round-trip time (they have the least network noise).
+const samples = [];
+let offset = null;
+let bestRtt = null;
+
+function sendPing() {
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'ping', t0: performance.now() }));
+}
+
+function onPong({ t0, t1 }) {
+  const t2 = performance.now();
+  const rtt = t2 - t0;
+  samples.push({ rtt, off: t1 - (t0 + t2) / 2, at: t2 });
+  while (samples.length > 40) samples.shift();
+  const best = [...samples].sort((a, b) => a.rtt - b.rtt).slice(0, 5).map((s) => s.off).sort((a, b) => a - b);
+  offset = best[Math.floor(best.length / 2)];
+  bestRtt = Math.min(...samples.map((s) => s.rtt));
+}
+
+function pingBurst(n, gap) {
+  for (let i = 0; i < n; i++) setTimeout(sendPing, i * gap);
+}
+
+const serverNow = () => performance.now() + offset;
+
+// Context time at which a sample must be scheduled so it is HEARD at serverTime.
+function ctxTimeFor(serverTime) {
+  const perf = serverTime - offset;
+  const ts = ctx.getOutputTimestamp ? ctx.getOutputTimestamp() : null;
+  if (ts && ts.contextTime > 0 && ts.performanceTime > 0) {
+    // contextTime is what the speaker is playing at performanceTime,
+    // so output latency is already included.
+    return ts.contextTime + (perf - ts.performanceTime) / 1000;
+  }
+  const latency = (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
+  return ctx.currentTime + (perf - performance.now()) / 1000 - latency;
+}
+
+// ------------------------------------------------------------------ audio
+function setupAudio() {
+  // iOS: play even with the silent switch on (Safari 17+).
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* unsupported */ }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  ctx = new AC({ latencyHint: 'playback' });
+  master = ctx.createGain();
+  master.connect(ctx.destination);
+  // Unlock audio on iOS: play one silent sample inside the tap handler.
+  const b = ctx.createBuffer(1, 1, 22050);
+  const s = ctx.createBufferSource();
+  s.buffer = b;
+  s.connect(ctx.destination);
+  s.start(0);
+  ctx.resume();
+  ctx.onstatechange = () => {
+    if (ctx.state === 'running') { $('resume').classList.add('hidden'); reschedule(); }
+    else if (playback.playing) $('resume').classList.remove('hidden');
+  };
+}
+
+function stopVoice(fade = 0.03) {
+  if (!voice) return;
+  const { src, gain } = voice;
+  const t = ctx.currentTime;
+  try {
+    gain.gain.cancelScheduledValues(t);
+    gain.gain.setValueAtTime(gain.gain.value, t);
+    gain.gain.linearRampToValueAtTime(0, t + fade);
+    src.stop(t + fade + 0.01);
+  } catch { /* already stopped */ }
+  voice = null;
+}
+
+// Start (or restart) the current song so it lines up with the server's timeline.
+function reschedule() {
+  stopVoice();
+  if (!ctx || ctx.state !== 'running' || !buffer || offset === null || !playback.playing) return;
+
+  // Never schedule in the past: if we joined late, start a little ahead and
+  // jump into the song at the matching position.
+  const startServer = Math.max(playback.anchorTime, serverNow() + 150);
+  const pos = playback.anchorPos + (startServer - playback.anchorTime) / 1000;
+  if (pos >= buffer.duration) return;
+
+  const when = ctxTimeFor(startServer + adjustMs);
+  const late = Math.max(0, ctx.currentTime - when);
+
+  const src = ctx.createBufferSource();
+  src.buffer = buffer;
+  const gain = ctx.createGain();
+  src.connect(gain).connect(master);
+  const t = Math.max(when, ctx.currentTime);
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(1, t + 0.03);
+  src.start(t, pos + late);
+  voice = { src, gain, startServer, when };
+  src.onended = () => { if (voice && voice.src === src) { voice = null; updateUi(); } };
+}
+
+// Every second, check whether our schedule still matches the server clock
+// (clocks drift, and the offset estimate improves). The measurement is a bit
+// noisy, so smooth it and only restart when the error is clearly real.
+let driftAvg = 0;
+setInterval(() => {
+  if (!voice || !ctx || offset === null) { driftAvg = 0; return; }
+  const err = ctxTimeFor(voice.startServer + adjustMs) - voice.when; // seconds
+  driftAvg = driftAvg * 0.6 + err * 0.4;
+  if (Math.abs(driftAvg) > 0.03 || Math.abs(err) > 0.1) { driftAvg = 0; reschedule(); }
+}, 1000);
+
+async function loadTrack(t) {
+  if (!t) { track = null; buffer = null; return; }
+  if (track && track.id === t.id && (buffer || loadingId === t.id)) return;
+  track = t;
+  buffer = null;
+  loadingId = t.id;
+  sendStatus();
+  updateUi('Downloading…');
+  try {
+    const res = await fetch(t.url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.arrayBuffer();
+    if (loadingId !== t.id) return; // a newer song arrived meanwhile
+    updateUi('Decoding…');
+    const decoded = await ctx.decodeAudioData(data);
+    if (loadingId !== t.id) return;
+    buffer = decoded;
+    loadingId = null;
+    sendStatus();
+    reschedule();
+    updateUi();
+  } catch (e) {
+    if (loadingId === t.id) loadingId = null;
+    updateUi(`Could not load this song (${e.message}). Try MP3 or AAC.`);
+  }
+}
+
+// ------------------------------------------------------------------ socket
+function connect() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  const q = new URLSearchParams({ room: roomCode });
+  if (hostToken) q.set('token', hostToken);
+  ws = new WebSocket(`${proto}://${location.host}/ws?${q}`);
+
+  ws.onopen = () => {
+    reconnectDelay = 500;
+    samples.length = 0;
+    pingBurst(12, 80);
+  };
+
+  ws.onmessage = (ev) => {
+    const msg = JSON.parse(ev.data);
+    switch (msg.type) {
+      case 'welcome':
+        role = msg.role;
+        $('roleBadge').textContent = role === 'host' ? 'You are the host' : msg.name;
+        $('hostControls').classList.toggle('hidden', role !== 'host');
+        $('share').classList.toggle('hidden', role !== 'host');
+        break;
+      case 'pong':
+        onPong(msg);
+        if (samples.length === 6) { sendStatus(); reschedule(); }
+        break;
+      case 'state':
+        playback = msg.playback;
+        if (!msg.track) { track = null; buffer = null; stopVoice(); }
+        else if (!track || track.id !== msg.track.id) { stopVoice(); loadTrack(msg.track); }
+        reschedule();
+        updateUi();
+        break;
+      case 'members':
+        renderMembers(msg.list);
+        break;
+      case 'error':
+        $('gateError').textContent = msg.error;
+        break;
+    }
+  };
+
+  ws.onclose = (ev) => {
+    if (ev.code === 4004 || ev.code === 4010) {
+      show('gate');
+      $('gateBtn').classList.add('hidden');
+      $('gateError').textContent = ev.code === 4004 ? 'This room does not exist.' : 'This room has expired.';
+      stopVoice();
+      return;
+    }
+    updateUi('Reconnecting…');
+    setTimeout(connect, reconnectDelay);
+    reconnectDelay = Math.min(reconnectDelay * 2, 8000);
+  };
+}
+
+// Keep the clock estimate fresh.
+setInterval(() => pingBurst(4, 100), 5000);
+
+function sendStatus() {
+  if (ws && ws.readyState === 1) {
+    ws.send(JSON.stringify({ type: 'status', ready: !!buffer && offset !== null, rtt: bestRtt }));
+  }
+}
+
+function sendCommand(type, extra = {}) {
+  if (ws && ws.readyState === 1) {
+    ws.send(JSON.stringify({ type, duration: buffer ? buffer.duration : undefined, ...extra }));
+  }
+}
+
+// ------------------------------------------------------------------ UI
+let statusOverride = null;
+
+function currentPos() {
+  if (!playback.playing || offset === null) return playback.pos || 0;
+  return Math.max(0, playback.anchorPos + (serverNow() - playback.anchorTime) / 1000);
+}
+
+function updateUi(status) {
+  if (status !== undefined) statusOverride = status;
+  if (!status && buffer) statusOverride = null;
+
+  $('trackName').textContent = track ? track.name : 'Nothing loaded yet';
+  const st = $('status');
+  st.classList.remove('ok');
+  if (statusOverride) st.textContent = statusOverride;
+  else if (!track) st.textContent = role === 'host' ? 'Choose a song to start.' : 'Waiting for the host…';
+  else if (!buffer) st.textContent = 'Loading…';
+  else if (playback.playing) {
+    const waitMs = playback.anchorTime - serverNow();
+    st.textContent = waitMs > 0 ? 'Starting…' : 'Playing in sync';
+    st.classList.add('ok');
+  } else st.textContent = 'Ready';
+
+  const dur = buffer ? buffer.duration : 0;
+  $('durText').textContent = fmt(dur);
+  const seek = $('seek');
+  seek.max = dur || 1;
+  seek.disabled = role !== 'host' || !buffer;
+  $('playBtn').disabled = !buffer;
+  $('playBtn').textContent = playback.playing ? 'Pause' : 'Play';
+}
+
+let seeking = false;
+let lastUi = 0;
+function tick(t) {
+  if (t - lastUi > 250) { lastUi = t; updateUi(); } // e.g. "Starting…" -> "Playing in sync"
+  const pos = currentPos();
+  $('posText').textContent = fmt(pos);
+  if (!seeking) $('seek').value = String(Math.min(pos, Number($('seek').max)));
+  if (playback.playing && buffer && pos >= buffer.duration && role === 'host') {
+    sendCommand('pause'); // song finished
+    playback = { playing: false, pos: buffer.duration };
+  }
+  requestAnimationFrame(tick);
+}
+
+function renderMembers(list) {
+  const ul = $('members');
+  ul.innerHTML = '';
+  for (const m of list) {
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    name.textContent = m.name + (m.role === 'host' ? ' (host)' : '');
+    const meta = document.createElement('span');
+    meta.className = 'meta' + (m.ready ? ' ready' : '');
+    meta.textContent = (m.ready ? 'ready' : 'loading') + (m.rtt != null ? ` · ${m.rtt} ms` : '');
+    li.append(name, meta);
+    ul.append(li);
+  }
+}
+
+async function keepScreenOn() {
+  try {
+    if ('wakeLock' in navigator && document.visibilityState === 'visible') {
+      wakeLock = await navigator.wakeLock.request('screen');
+    }
+  } catch { /* not allowed, e.g. low battery */ }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !ctx) return;
+  keepScreenOn();
+  pingBurst(6, 80);
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  setTimeout(() => {
+    if (ctx.state !== 'running' && playback.playing) $('resume').classList.remove('hidden');
+    else reschedule();
+  }, 300);
+});
+
+// ------------------------------------------------------------------ host actions
+function uploadFile(file) {
+  const bar = $('uploadBar');
+  bar.classList.remove('hidden');
+  bar.firstElementChild.style.width = '0%';
+  updateUi('Uploading…');
+  const xhr = new XMLHttpRequest();
+  xhr.open('PUT', `/api/rooms/${roomCode}/track`);
+  xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+  xhr.setRequestHeader('X-Host-Token', hostToken);
+  xhr.setRequestHeader('X-Track-Name', encodeURIComponent(file.name.replace(/\.[^.]+$/, '')));
+  xhr.upload.onprogress = (e) => {
+    if (e.lengthComputable) bar.firstElementChild.style.width = `${(e.loaded / e.total) * 100}%`;
+  };
+  xhr.onload = () => {
+    bar.classList.add('hidden');
+    if (xhr.status >= 300) {
+      let err = `Upload failed (${xhr.status})`;
+      try { err = JSON.parse(xhr.responseText).error || err; } catch { /* not JSON */ }
+      updateUi(err);
+    }
+  };
+  xhr.onerror = () => { bar.classList.add('hidden'); updateUi('Upload failed. Check your connection.'); };
+  xhr.send(file);
+}
+
+// ------------------------------------------------------------------ wiring
+function enterRoom() {
+  document.querySelectorAll('.code-text').forEach((el) => { el.textContent = roomCode; });
+  const link = `${location.origin}/?room=${roomCode}`;
+  $('qr').src = `/api/qr?text=${encodeURIComponent(link)}`;
+  $('shareBtn').onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Party Sync', text: `Join room ${roomCode}`, url: link }); } catch { /* cancelled */ }
+    } else {
+      try { await navigator.clipboard.writeText(link); $('shareBtn').textContent = 'Link copied'; } catch { prompt('Copy this link', link); }
+    }
+  };
+
+  $('adjust').value = String(adjustMs);
+  $('adjustText').textContent = `${adjustMs > 0 ? '+' : ''}${adjustMs} ms`;
+  $('adjust').oninput = (e) => {
+    adjustMs = Number(e.target.value);
+    $('adjustText').textContent = `${adjustMs > 0 ? '+' : ''}${adjustMs} ms`;
+    store.set('ps-adjust', String(adjustMs));
+  };
+  $('adjust').onchange = () => reschedule();
+
+  $('fileInput').onchange = (e) => {
+    const f = e.target.files[0];
+    if (f) uploadFile(f);
+    e.target.value = '';
+  };
+  $('playBtn').onclick = () => {
+    if (playback.playing) sendCommand('pause');
+    else {
+      const atEnd = buffer && (playback.pos || 0) >= buffer.duration - 0.25;
+      sendCommand('play', atEnd ? { pos: 0 } : {});
+    }
+  };
+  const seek = $('seek');
+  seek.oninput = () => { seeking = true; $('posText').textContent = fmt(Number(seek.value)); };
+  seek.onchange = () => { seeking = false; sendCommand('seek', { pos: Number(seek.value) }); };
+
+  $('resumeBtn').onclick = () => { ctx.resume(); };
+
+  show('gate');
+  $('gateBtn').onclick = () => {
+    setupAudio();
+    keepScreenOn();
+    show('room');
+    updateUi();
+    connect();
+    requestAnimationFrame(tick);
+  };
+}
+
+function initHome() {
+  show('home');
+  $('hostBtn').onclick = async () => {
+    $('hostBtn').disabled = true;
+    try {
+      const res = await fetch('/api/rooms', { method: 'POST' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const { code, hostToken: token } = await res.json();
+      store.set(`ps-host-${code}`, token);
+      location.href = `/?room=${code}`;
+    } catch (e) {
+      $('homeError').textContent = `Could not create a room (${e.message}).`;
+      $('hostBtn').disabled = false;
+    }
+  };
+  $('joinForm').onsubmit = (e) => {
+    e.preventDefault();
+    const code = $('codeInput').value.trim().toUpperCase();
+    if (/^[A-Z0-9]{4}$/.test(code)) location.href = `/?room=${code}`;
+    else $('homeError').textContent = 'Room codes have 4 characters.';
+  };
+}
+
+if (roomCode) enterRoom();
+else initHome();

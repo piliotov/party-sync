@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <title>Party Sync</title>
+</head>
+<body>
+  <main>
+    <!-- Start screen -->
+    <section id="home" class="screen">
+      <h1>Party Sync</h1>
+      <p class="sub">Every phone in the room plays the same song at the same moment.</p>
+      <button id="hostBtn" class="big primary">Host a party</button>
+      <div class="or">or join one</div>
+      <form id="joinForm" class="row">
+        <input id="codeInput" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="big">Join</button>
+      </form>
+      <p id="homeError" class="error"></p>
+    </section>
+
+    <!-- Tap to join (needed so the browser lets us play sound) -->
+    <section id="gate" class="screen hidden">
+      <h1>Room <span class="code-text"></span></h1>
+      <p class="sub">Turn your volume up and silent mode off.</p>
+      <button id="gateBtn" class="big primary">Tap to join</button>
+      <p id="gateError" class="error"></p>
+    </section>
+
+    <!-- In the room -->
+    <section id="room" class="screen hidden">
+      <header class="room-head">
+        <div>
+          <div class="label">Room</div>
+          <div class="code-text big-code"></div>
+        </div>
+        <div class="badge" id="roleBadge"></div>
+      </header>
+
+      <div class="card now">
+        <div class="label">Now playing</div>
+        <div id="trackName" class="track">Nothing loaded yet</div>
+        <div id="status" class="status">Waiting for the host…</div>
+        <div class="time-row">
+          <span id="posText">0:00</span>
+          <input id="seek" type="range" min="0" max="1" step="0.1" value="0" disabled>
+          <span id="durText">0:00</span>
+        </div>
+      </div>
+
+      <div id="hostControls" class="card hidden">
+        <label class="file-btn">
+          <input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav">
+          <span>Choose a song</span>
+        </label>
+        <div id="uploadBar" class="progress hidden"><div></div></div>
+        <button id="playBtn" class="big primary" disabled>Play</button>
+      </div>
+
+      <div id="share" class="card hidden">
+        <div class="label">Invite phones</div>
+        <img id="qr" alt="QR code to join this room" width="200" height="200">
+        <button id="shareBtn">Share link</button>
+      </div>
+
+      <div class="card">
+        <div class="label">Timing adjust for this phone</div>
+        <div class="row adjust">
+          <span>earlier</span>
+          <input id="adjust" type="range" min="-400" max="400" step="5" value="0">
+          <span>later</span>
+        </div>
+        <div class="hint"><span id="adjustText">0 ms</span>. Use this if this phone sounds a bit off, for example with a Bluetooth speaker (try earlier).</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Phones in the room</div>
+        <ul id="members"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="resume" class="overlay hidden">
+    <button id="resumeBtn" class="big primary">Tap to resume sound</button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

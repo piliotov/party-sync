@@ -1,0 +1,19 @@
+{
+  "name": "party-sync",
+  "version": "0.1.0",
+  "description": "Turn every phone in the room into one synced speaker. Web app, no install.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}
