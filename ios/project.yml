@@ -1,0 +1,54 @@
+# Generate the Xcode project with:  brew install xcodegen && xcodegen
+name: PartySync
+options:
+  bundleIdPrefix: com.piliotov.partysync
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    # Server used by both the app and the broadcast extension.
+    PS_SERVER_URL: https://party-sync-79ng.onrender.com
+
+targets:
+  PartySync:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies:
+      - target: Broadcast
+        embed: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Party Sync
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        PSServerURL: $(PS_SERVER_URL)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.piliotov.partysync.ios
+    scheme: {}
+
+  Broadcast:
+    type: app-extension
+    platform: iOS
+    sources: [Broadcast, Shared]
+    info:
+      path: Broadcast/Info.plist
+      properties:
+        CFBundleDisplayName: Party Sync
+        PSServerURL: $(PS_SERVER_URL)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.piliotov.partysync.ios.broadcast

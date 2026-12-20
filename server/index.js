@@ -88,15 +88,39 @@ app.use('/vendor', express.static(path.join(__dirname, '..', 'node_modules', 'op
 
 app.get('/healthz', (_req, res) => res.send('ok'));
 
-app.post('/api/rooms', (_req, res) => {
+// The iPhone app and its screen-broadcast extension can't share storage on a free Apple
+// account, but they share identifierForVendor. The app creates a room with that key and
+// the extension later claims the same room's host token with it.
+const deviceRooms = new Map(); // sha256(deviceKey) -> room code
+const hashKey = (k) => crypto.createHash('sha256').update(k).digest('hex');
+const deviceKeyFrom = (req) => {
+  const k = req.body && req.body.deviceKey;
+  return typeof k === 'string' && k.length >= 16 && k.length <= 100 ? hashKey(k) : null;
+};
+
+app.post('/api/rooms', express.json({ limit: '2kb' }), (req, res) => {
   const room = createRoom();
+  const key = deviceKeyFrom(req);
+  if (key) deviceRooms.set(key, room.code);
+  res.json({ code: room.code, hostToken: room.hostToken });
+});
+
+app.post('/api/host-session', express.json({ limit: '2kb' }), (req, res) => {
+  const key = deviceKeyFrom(req);
+  const code = key && deviceRooms.get(key);
+  const room = code && rooms.get(code);
+  if (!room) {
+    if (key) deviceRooms.delete(key);
+    return res.status(404).json({ error: 'No room for this device. Create one in the app first.' });
+  }
   res.json({ code: room.code, hostToken: room.hostToken });
 });
 
 app.get('/api/rooms/:code', (req, res) => {
   const room = rooms.get(req.params.code.toUpperCase());
   if (!room) return res.status(404).json({ error: 'Room not found' });
-  res.json({ code: room.code, members: room.clients.size, track: publicTrack(room) });
+  const guests = [...room.clients].filter((c) => c.role !== 'host').length;
+  res.json({ code: room.code, members: room.clients.size, guests, live: !!room.live, track: publicTrack(room) });
 });
 
 app.put(
@@ -294,6 +318,7 @@ setInterval(() => {
       rooms.delete(code);
     }
   }
+  for (const [key, code] of deviceRooms) if (!rooms.has(code)) deviceRooms.delete(key);
 }, 60_000);
 
 server.listen(PORT, () => console.log(`Party Sync listening on http://localhost:${PORT}`));

@@ -1,0 +1,85 @@
+name: iOS build check
+
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate project, compile, test the Opus encoder
+        shell: bash
+        run: |
+          set +e +o pipefail
+          checks() {
+            local rc=0
+            echo "== xcode"; xcodebuild -version
+            echo "== xcodegen"
+            brew install xcodegen >/dev/null 2>&1
+            (cd ios && xcodegen) || rc=1
+
+            echo "== xcodebuild (device, unsigned)"
+            xcodebuild -project ios/PartySync.xcodeproj -target PartySync -sdk iphoneos \
+              -configuration Debug CODE_SIGNING_ALLOWED=NO build > /tmp/xcodebuild.log 2>&1 || rc=1
+            grep -E "error:|warning: .*\.swift|\*\* BUILD" /tmp/xcodebuild.log | sort -u | head -80
+
+            echo "== Opus encoder test (Apple AudioToolbox on macOS)"
+            swiftc -O ios/Shared/OpusPacketEncoder.swift ios/Tests/EncoderTest/main.swift -o /tmp/enctest || rc=1
+            /tmp/enctest /tmp/packets.bin || rc=1
+
+            echo "== decode with the web app's Opus decoder"
+            mkdir -p /tmp/dec && cp ios/Tests/decode_check.mjs /tmp/dec/
+            (cd /tmp/dec && npm init -y >/dev/null && npm install --silent opus-decoder && node decode_check.mjs /tmp/packets.bin) || rc=1
+            echo "== exit code $rc"
+            return $rc
+          }
+          checks > /tmp/ios-build.log 2>&1
+          rc=$?
+          cat /tmp/ios-build.log
+          exit $rc
+
+      - name: Upload the generated Xcode project
+        if: success()
+        shell: bash
+        run: cd ios && zip -qr ../PartySync-iOS.zip . -x "*.DS_Store"
+
+      - name: Publish to the "ios-latest" release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-latest
+          name: Party Sync for iPhone (Xcode project)
+          body: |
+            Download PartySync-iOS.zip on your Mac, unzip it and open PartySync.xcodeproj in Xcode.
+            See ios/README.md for the install steps (free Apple ID works).
+          prerelease: true
+          files: PartySync-iOS.zip
+
+      # Saves the result to the ci-logs-ios branch so it can be read without a GitHub login.
+      - name: Save build log
+        if: always()
+        shell: bash
+        run: |
+          echo "result: ${{ job.status }} for ${{ github.sha }}" > /tmp/status.txt
+          [ -f /tmp/ios-build.log ] || echo "no log" > /tmp/ios-build.log
+          cp /tmp/xcodebuild.log /tmp/xcodebuild-full.log 2>/dev/null || echo "none" > /tmp/xcodebuild-full.log
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan ci-logs-ios
+          git rm -rfq .
+          cp /tmp/status.txt /tmp/ios-build.log /tmp/xcodebuild-full.log .
+          git add -f status.txt ios-build.log xcodebuild-full.log
+          git commit -qm "iOS build log for ${{ github.sha }}"
+          git push -f origin ci-logs-ios

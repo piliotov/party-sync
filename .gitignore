@@ -7,3 +7,5 @@ android/app/build/
 android/local.properties
 android/build.log
 android/PartySync.apk
+ios/PartySync.xcodeproj/
+ios/**/Info.plist
