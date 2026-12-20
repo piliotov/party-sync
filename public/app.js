@@ -36,6 +36,14 @@ let adjustMs = Number(store.get('ps-adjust') || 0);
 let wakeLock = null;
 let reconnectDelay = 500;
 
+// Live mode (Android host streams whatever it is playing)
+let live = null;            // { title, sampleRate, channels } or null
+let decoder = null;         // OpusDecoder (WebAssembly)
+let decoderLoading = false;
+let liveNext = null;        // context time where the next live chunk should start
+const liveSources = new Set();
+let lastPacketAt = 0;
+
 // ------------------------------------------------------------------ clock sync
 // offset = serverTime - performance.now(), estimated from the pings with the
 // lowest round-trip time (they have the least network noise).
@@ -110,8 +118,59 @@ function stopVoice(fade = 0.03) {
   voice = null;
 }
 
+// ------------------------------------------------------------------ live mode
+async function ensureDecoder() {
+  if (decoder || decoderLoading) return;
+  decoderLoading = true;
+  try {
+    const d = new window['opus-decoder'].OpusDecoder();
+    await d.ready;
+    decoder = d;
+    sendStatus();
+  } catch (e) {
+    updateUi(`Live audio is not supported in this browser (${e.message}).`);
+  }
+  decoderLoading = false;
+}
+
+function stopLive() {
+  for (const s of liveSources) { try { s.stop(); } catch { /* already stopped */ } }
+  liveSources.clear();
+  liveNext = null;
+}
+
+// Packet: [1 byte type = 1][float64 server time to play it][Opus frame]
+function onLivePacket(data) {
+  if (!live || !decoder || offset === null || !ctx || ctx.state !== 'running') return;
+  const view = new DataView(data);
+  if (data.byteLength < 10 || view.getUint8(0) !== 1) return;
+  const playAt = view.getFloat64(1);
+  let out;
+  try { out = decoder.decodeFrame(new Uint8Array(data, 9)); } catch { return; }
+  const n = out.samplesDecoded;
+  if (!n) return;
+  lastPacketAt = performance.now();
+
+  const buf = ctx.createBuffer(out.channelData.length, n, out.sampleRate);
+  out.channelData.forEach((ch, i) => buf.copyToChannel(ch.subarray(0, n), i));
+
+  // Chain chunks back to back on the audio clock so there are no clicks.
+  // Only jump to the computed time when we've drifted more than 40 ms.
+  const target = ctxTimeFor(playAt + adjustMs);
+  const when = liveNext !== null && Math.abs(target - liveNext) < 0.04 ? liveNext : target;
+  if (when < ctx.currentTime + 0.01) { liveNext = null; return; } // arrived too late
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.connect(master);
+  src.start(when);
+  liveSources.add(src);
+  src.onended = () => liveSources.delete(src);
+  liveNext = when + n / out.sampleRate;
+}
+
 // Start (or restart) the current song so it lines up with the server's timeline.
 function reschedule() {
+  liveNext = null;
   stopVoice();
   if (!ctx || ctx.state !== 'running' || !buffer || offset === null || !playback.playing) return;
 
@@ -180,6 +239,7 @@ function connect() {
   const q = new URLSearchParams({ room: roomCode });
   if (hostToken) q.set('token', hostToken);
   ws = new WebSocket(`${proto}://${location.host}/ws?${q}`);
+  ws.binaryType = 'arraybuffer';
 
   ws.onopen = () => {
     reconnectDelay = 500;
@@ -188,6 +248,7 @@ function connect() {
   };
 
   ws.onmessage = (ev) => {
+    if (ev.data instanceof ArrayBuffer) { onLivePacket(ev.data); return; }
     const msg = JSON.parse(ev.data);
     switch (msg.type) {
       case 'welcome':
@@ -201,6 +262,8 @@ function connect() {
         if (samples.length === 6) { sendStatus(); reschedule(); }
         break;
       case 'state':
+        if (msg.live) { live = msg.live; stopVoice(); ensureDecoder(); }
+        else if (live) { live = null; stopLive(); }
         playback = msg.playback;
         if (!msg.track) { track = null; buffer = null; stopVoice(); }
         else if (!track || track.id !== msg.track.id) { stopVoice(); loadTrack(msg.track); }
@@ -235,7 +298,8 @@ setInterval(() => pingBurst(4, 100), 5000);
 
 function sendStatus() {
   if (ws && ws.readyState === 1) {
-    ws.send(JSON.stringify({ type: 'status', ready: !!buffer && offset !== null, rtt: bestRtt }));
+    const ready = (live ? !!decoder : !!buffer) && offset !== null;
+    ws.send(JSON.stringify({ type: 'status', ready, rtt: bestRtt }));
   }
 }
 
@@ -255,11 +319,23 @@ function currentPos() {
 
 function updateUi(status) {
   if (status !== undefined) statusOverride = status;
-  if (!status && buffer) statusOverride = null;
+  if (!status && (buffer || (live && decoder))) statusOverride = null;
 
-  $('trackName').textContent = track ? track.name : 'Nothing loaded yet';
   const st = $('status');
   st.classList.remove('ok');
+  $('timeRow').classList.toggle('hidden', !!live);
+  $('hostControls').classList.toggle('hidden', role !== 'host' || !!live);
+
+  if (live) {
+    $('trackName').textContent = live.title;
+    if (statusOverride) st.textContent = statusOverride;
+    else if (!decoder) st.textContent = 'Loading…';
+    else if (performance.now() - lastPacketAt < 1500) { st.textContent = 'Live · playing in sync'; st.classList.add('ok'); }
+    else st.textContent = 'Waiting for audio from the host…';
+    return;
+  }
+
+  $('trackName').textContent = track ? track.name : 'Nothing loaded yet';
   if (statusOverride) st.textContent = statusOverride;
   else if (!track) st.textContent = role === 'host' ? 'Choose a song to start.' : 'Waiting for the host…';
   else if (!buffer) st.textContent = 'Loading…';

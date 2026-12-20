@@ -11,6 +11,17 @@ Turn every phone in the room into one speaker. One phone hosts, the others scan 
 - Late joiners jump straight into the song at the right position.
 - Each phone has a manual timing slider for things no browser reports, like Bluetooth speaker delay.
 
+## Live mode: share what an Android phone is playing
+
+Browsers can't capture other apps' audio, so the Android host is a small native app (`android/`):
+
+- It captures what's playing (Android 10+ `AudioPlaybackCapture`, needs the screen-capture consent screen), encodes 20 ms Opus frames with `MediaCodec` and sends them over the WebSocket as `[1][float64 server play time][opus]`.
+- The server relays the packets to every other phone. Browsers decode them with `opus-decoder` (WebAssembly) and chain them back to back on the Web Audio clock.
+- Everything plays ~1.2 s behind the live source. Set the Android **media** volume to 0 (capture is unaffected); the app plays its own synced copy on the **alarm** channel and excludes it from capture.
+- Works with apps that allow capture (Spotify, YouTube, YouTube Music, …). Some apps (Netflix, SoundCloud) block it.
+
+**Get the APK:** every push to `android/` builds it with GitHub Actions and attaches `PartySync.apk` to the [android-latest release](../../releases/tag/android-latest). The build result is also written to the `ci-logs` branch.
+
 ## Run locally
 
 ```bash

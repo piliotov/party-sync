@@ -40,6 +40,7 @@ function createRoom() {
     nextName: 1,
     track: null,    // { id, name, type, data: Buffer }
     playback: { playing: false, pos: 0 }, // or { playing: true, anchorTime, anchorPos }
+    live: null,     // { title, sampleRate, channels } while the Android host streams live audio
   };
   rooms.set(room.code, room);
   return room;
@@ -64,7 +65,7 @@ function publicTrack(room) {
 }
 
 function stateMessage(room) {
-  return JSON.stringify({ type: 'state', track: publicTrack(room), playback: room.playback });
+  return JSON.stringify({ type: 'state', track: publicTrack(room), playback: room.playback, live: room.live });
 }
 
 function membersMessage(room) {
@@ -82,6 +83,8 @@ function broadcast(room, msg) {
 const app = express();
 app.disable('x-powered-by');
 app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: '5m' }));
+// Opus decoder (WebAssembly) for live mode, served from node_modules.
+app.use('/vendor', express.static(path.join(__dirname, '..', 'node_modules', 'opus-decoder', 'dist'), { maxAge: '1d' }));
 
 app.get('/healthz', (_req, res) => res.send('ok'));
 
@@ -116,6 +119,7 @@ app.put(
     name = name.slice(0, 120);
     room.track = { id: crypto.randomBytes(6).toString('hex'), name, type, data: req.body };
     room.playback = { playing: false, pos: 0 };
+    room.live = null;
     room.lastActive = Date.now();
     for (const c of room.clients) c.ready = false;
     broadcast(room, stateMessage(room));
@@ -139,6 +143,10 @@ app.get('/api/rooms/:code/track/:id', (req, res) => {
 app.get('/api/qr', async (req, res) => {
   const text = String(req.query.text || '').slice(0, 300);
   if (!text) return res.status(400).end();
+  if (req.query.format === 'png') { // used by the Android app
+    const png = await QRCode.toBuffer(text, { type: 'png', margin: 2, width: 480 });
+    return res.type('image/png').send(png);
+  }
   const svg = await QRCode.toString(text, { type: 'svg', margin: 1, width: 240 });
   res.type('image/svg+xml').send(svg);
 });
@@ -183,10 +191,23 @@ wss.on('connection', (ws, req) => {
 
   ws.on('pong', () => { client.alive = true; });
 
-  ws.on('message', (raw) => {
+  ws.on('message', (raw, isBinary) => {
+    room.lastActive = Date.now();
+
+    // Live audio from the Android host: [1 byte type][float64 play time][opus packet].
+    // Relay it untouched to every other phone. Skip phones that can't keep up.
+    if (isBinary) {
+      if (client.role !== 'host' || !room.live) return;
+      for (const c of room.clients) {
+        if (c !== client && c.ws.readyState === 1 && c.ws.bufferedAmount < 512 * 1024) {
+          c.ws.send(raw, { binary: true });
+        }
+      }
+      return;
+    }
+
     let msg;
     try { msg = JSON.parse(raw); } catch { return; }
-    room.lastActive = Date.now();
 
     switch (msg.type) {
       case 'ping': // clock sync: reply with server receive time
@@ -200,7 +221,26 @@ wss.on('connection', (ws, req) => {
         return;
     }
 
-    if (client.role !== 'host' || !room.track) return;
+    if (client.role !== 'host') return;
+
+    if (msg.type === 'live-start') {
+      room.live = {
+        title: String(msg.title || 'Live from the host').slice(0, 120),
+        sampleRate: 48000,
+        channels: 2,
+      };
+      room.track = null;
+      room.playback = { playing: false, pos: 0 };
+      broadcast(room, stateMessage(room));
+      return;
+    }
+    if (msg.type === 'live-stop') {
+      room.live = null;
+      broadcast(room, stateMessage(room));
+      return;
+    }
+
+    if (!room.track) return;
     const dur = Number(msg.duration) || Infinity;
     const clampPos = (p) => Math.min(Math.max(0, Number(p) || 0), dur);
 
