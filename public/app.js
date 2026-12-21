@@ -168,6 +168,125 @@ function onLivePacket(data) {
   liveNext = when + n / out.sampleRate;
 }
 
+// ------------------------------------------------------------------ share this computer's sound
+// Chrome/Edge on Mac and Windows can capture system audio through screen sharing.
+// We encode it to Opus with WebCodecs and send the same packets the phone apps send.
+const LIVE_DELAY_MS = 1200;
+let share = null; // { stream, reader, encoder } while this computer is the live source
+
+function isComputer() {
+  const ua = navigator.userAgent;
+  const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1; // iPad pretending to be a Mac
+  return !/Android|iPhone|iPad|iPod|Mobile/i.test(ua) && !touchMac;
+}
+function supportsComputerShare() {
+  return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)
+    && 'AudioEncoder' in window && 'MediaStreamTrackProcessor' in window;
+}
+function canShareComputer() {
+  return role === 'host' && isComputer();
+}
+
+async function startComputerShare() {
+  if (!supportsComputerShare()) {
+    updateUi('Sharing this computer\'s sound needs Chrome or Edge.');
+    return;
+  }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video: true, // browsers only offer system audio together with a screen
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, restrictOwnAudio: true },
+      systemAudio: 'include',
+      windowAudio: 'system',
+      selfBrowserSurface: 'exclude',
+      monitorTypeSurfaces: 'include',
+    });
+  } catch {
+    updateUi('Sharing was cancelled.');
+    return;
+  }
+  const track = stream.getAudioTracks()[0];
+  if (!track) {
+    stream.getTracks().forEach((t) => t.stop());
+    updateUi('No sound was shared. Choose "Entire screen" and turn on "Also share system audio".');
+    return;
+  }
+  startLiveFromTrack(track, stream);
+}
+
+// Also used by the automated test with a generated tone instead of a screen share.
+async function startLiveFromTrack(track, stream) {
+  stopVoice();
+  const reader = new MediaStreamTrackProcessor({ track }).readable.getReader();
+  let anchorTs = null; // AudioData timestamp (µs) that is heard at server time anchorTime
+  let anchorTime = 0;
+
+  const encoder = new AudioEncoder({
+    output: (chunk) => {
+      if (anchorTs === null || !ws || ws.readyState !== 1) return;
+      if (ws.bufferedAmount > 256 * 1024) return; // network too slow: drop rather than lag
+      const playAt = anchorTime + (chunk.timestamp - anchorTs) / 1000;
+      const buf = new ArrayBuffer(9 + chunk.byteLength);
+      const view = new DataView(buf);
+      view.setUint8(0, 1);
+      view.setFloat64(1, playAt);
+      chunk.copyTo(new Uint8Array(buf, 9));
+      ws.send(buf);
+    },
+    error: (e) => {
+      updateUi(`Audio encoder error: ${e.message}`);
+      stopComputerShare();
+    },
+  });
+
+  share = { stream, reader, encoder };
+  track.onended = () => stopComputerShare(); // "Stop sharing" in the browser bar
+  ws.send(JSON.stringify({ type: 'live-start', title: 'Live from a computer' }));
+  updateUi();
+
+  try {
+    for (;;) {
+      const { value: data, done } = await reader.read();
+      if (done || !share) { if (data) data.close(); break; }
+      if (offset === null || encoder.state === 'closed') { data.close(); continue; }
+      if (encoder.state === 'unconfigured') {
+        encoder.configure({
+          codec: 'opus',
+          sampleRate: data.sampleRate,
+          numberOfChannels: Math.min(2, data.numberOfChannels),
+          bitrate: 128000,
+          opus: { frameDuration: 20000 }, // 20 ms packets, like the phone apps
+        });
+      }
+      // Map the stream's timeline to server time; re-anchor only after >40 ms of drift.
+      const durMs = (data.numberOfFrames / data.sampleRate) * 1000;
+      const ideal = performance.now() - durMs + offset + LIVE_DELAY_MS;
+      const predicted = anchorTs === null ? null : anchorTime + (data.timestamp - anchorTs) / 1000;
+      if (predicted === null || Math.abs(predicted - ideal) > 40) {
+        anchorTs = data.timestamp;
+        anchorTime = ideal;
+      }
+      encoder.encode(data);
+      data.close();
+    }
+  } catch (e) {
+    if (share) updateUi(`Sharing stopped: ${e.message}`);
+  }
+  stopComputerShare();
+}
+
+function stopComputerShare() {
+  if (!share) return;
+  const { stream, reader, encoder } = share;
+  share = null;
+  try { reader.cancel(); } catch { /* already done */ }
+  try { if (encoder.state !== 'closed') encoder.close(); } catch { /* already closed */ }
+  stream.getTracks().forEach((t) => t.stop());
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'live-stop' }));
+  updateUi();
+}
+
 // Start (or restart) the current song so it lines up with the server's timeline.
 function reschedule() {
   liveNext = null;
@@ -324,10 +443,23 @@ function updateUi(status) {
   const st = $('status');
   st.classList.remove('ok');
   $('timeRow').classList.toggle('hidden', !!live);
-  $('hostControls').classList.toggle('hidden', role !== 'host' || !!live);
+  // Host controls: file player when not live; "share this computer" whenever this browser can.
+  $('hostControls').classList.toggle('hidden', role !== 'host' || (!!live && !share));
+  $('fileControls').classList.toggle('hidden', !!live);
+  $('computerShare').classList.toggle('hidden', !canShareComputer());
+  $('computerOr').classList.toggle('hidden', !!live);
+  $('computerHint').classList.toggle('hidden', !!share);
+  $('computerShareBtn').textContent = share ? 'Stop sharing' : "Share this computer's sound";
+  $('computerShareBtn').classList.toggle('primary', !!share);
 
   if (live) {
     $('trackName').textContent = live.title;
+    if (share) {
+      const n = Math.max(0, memberCount - 1);
+      st.textContent = `Sharing this computer's sound · ${n === 1 ? '1 phone' : `${n} phones`} listening`;
+      st.classList.add('ok');
+      return;
+    }
     if (statusOverride) st.textContent = statusOverride;
     else if (!decoder) st.textContent = 'Loading…';
     else if (performance.now() - lastPacketAt < 1500) { st.textContent = 'Live · playing in sync'; st.classList.add('ok'); }
@@ -368,7 +500,9 @@ function tick(t) {
   requestAnimationFrame(tick);
 }
 
+let memberCount = 0;
 function renderMembers(list) {
+  memberCount = list.length;
   const ul = $('members');
   ul.innerHTML = '';
   for (const m of list) {
@@ -467,6 +601,7 @@ function enterRoom() {
   seek.onchange = () => { seeking = false; sendCommand('seek', { pos: Number(seek.value) }); };
 
   $('resumeBtn').onclick = () => { ctx.resume(); };
+  $('computerShareBtn').onclick = () => (share ? stopComputerShare() : startComputerShare());
 
   show('gate');
   $('gateBtn').onclick = () => {

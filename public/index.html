@@ -57,12 +57,20 @@
       </div>
 
       <div id="hostControls" class="card hidden">
-        <label class="file-btn">
-          <input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav">
-          <span>Choose a song</span>
-        </label>
-        <div id="uploadBar" class="progress hidden"><div></div></div>
-        <button id="playBtn" class="big primary" disabled>Play</button>
+        <div id="fileControls">
+          <label class="file-btn">
+            <input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav">
+            <span>Choose a song</span>
+          </label>
+          <div id="uploadBar" class="progress hidden"><div></div></div>
+          <button id="playBtn" class="big primary" disabled>Play</button>
+        </div>
+        <div id="computerShare" class="hidden">
+          <div class="or" id="computerOr">or</div>
+          <button id="computerShareBtn" class="big">Share this computer's sound</button>
+          <div class="hint" id="computerHint">Plays whatever this computer plays (Spotify, YouTube, any app) on every phone.
+            Pick <b>Entire screen</b> and turn on <b>Also share system audio</b>.</div>
+        </div>
       </div>
 
       <div id="share" class="card hidden">

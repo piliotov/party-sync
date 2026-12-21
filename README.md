@@ -22,6 +22,13 @@ Browsers can't capture other apps' audio, so the Android host is a small native 
 
 **Get the APK:** every push to `android/` builds it with GitHub Actions and attaches `PartySync.apk` to the [android-latest release](../../releases/tag/android-latest). The build result is also written to the `ci-logs` branch.
 
+## Host from a computer (Mac or Windows)
+
+In Chrome or Edge, host a party and press **Share this computer's sound**. Pick *Entire screen* and turn on
+*Also share system audio*. The browser captures the system audio (`getDisplayMedia`), encodes 20 ms Opus
+frames with WebCodecs (`AudioEncoder`) and sends the same packets as the phone apps. Computers can also join
+any room as a speaker from any browser.
+
 ## Run locally
 
 ```bash
