@@ -42,6 +42,16 @@ jobs:
             echo "== decode with the web app's Opus decoder"
             mkdir -p /tmp/dec && cp ios/Tests/decode_check.mjs /tmp/dec/
             (cd /tmp/dec && npm init -y >/dev/null && npm install --silent opus-decoder && node decode_check.mjs /tmp/packets.bin) || rc=1
+            echo "== unsigned Release build -> PartySync.ipa (SideStore signs it with your Apple ID)"
+            xcodebuild -project ios/PartySync.xcodeproj -target PartySync -sdk iphoneos -configuration Release \
+              CODE_SIGNING_ALLOWED=NO MARKETING_VERSION=0.1.${{ github.run_number }} \
+              CURRENT_PROJECT_VERSION=${{ github.run_number }} build > /tmp/xcodebuild-release.log 2>&1 || rc=1
+            grep -E "error:|\*\* BUILD" /tmp/xcodebuild-release.log | sort -u | head -40
+            rm -rf /tmp/ipa && mkdir -p /tmp/ipa/Payload
+            cp -R ios/build/Release-iphoneos/PartySync.app /tmp/ipa/Payload/ || rc=1
+            ls /tmp/ipa/Payload/PartySync.app/PlugIns || rc=1
+            (cd /tmp/ipa && zip -qry "$GITHUB_WORKSPACE/PartySync.ipa" Payload) || rc=1
+            ls -l PartySync.ipa
             echo "== exit code $rc"
             return $rc
           }
@@ -50,22 +60,74 @@ jobs:
           cat /tmp/ios-build.log
           exit $rc
 
-      - name: Upload the generated Xcode project
+      - name: Zip the generated Xcode project
         if: success()
         shell: bash
-        run: cd ios && zip -qr ../PartySync-iOS.zip . -x "*.DS_Store"
+        run: cd ios && zip -qr ../PartySync-iOS.zip . -x "*.DS_Store" -x "build/*"
 
       - name: Publish to the "ios-latest" release
         if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ios-latest
-          name: Party Sync for iPhone (Xcode project)
+          name: Party Sync for iPhone
           body: |
-            Download PartySync-iOS.zip on your Mac, unzip it and open PartySync.xcodeproj in Xcode.
-            See ios/README.md for the install steps (free Apple ID works).
+            **PartySync.ipa**: install with SideStore (free Apple ID, refreshes itself). Or add this source in SideStore:
+            https://raw.githubusercontent.com/piliotov/party-sync/sidestore/source.json
+            **PartySync-iOS.zip**: Xcode project, if you prefer installing from a Mac.
           prerelease: true
-          files: PartySync-iOS.zip
+          files: |
+            PartySync.ipa
+            PartySync-iOS.zip
+
+      # SideStore source: SideStore checks this file and offers updates when a new build appears.
+      - name: Publish the SideStore source
+        if: success()
+        shell: bash
+        run: |
+          size=$(stat -f%z PartySync.ipa)
+          cat > /tmp/source.json <<EOF
+          {
+            "name": "Party Sync",
+            "identifier": "com.piliotov.partysync.source",
+            "subtitle": "Turn every phone into one speaker",
+            "website": "https://github.com/piliotov/party-sync",
+            "apps": [
+              {
+                "name": "Party Sync",
+                "bundleIdentifier": "com.piliotov.partysync.ios",
+                "developerName": "Ilia Panayotov",
+                "subtitle": "Share what your iPhone plays with every phone in the room",
+                "localizedDescription": "Host a Party Sync room from your iPhone. Start a broadcast and whatever you play in Spotify or YouTube is streamed to every phone in the room, in sync. Apple Music can't be shared.",
+                "iconURL": "https://raw.githubusercontent.com/piliotov/party-sync/main/ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+                "tintColor": "#6C8CFF",
+                "versions": [
+                  {
+                    "version": "0.1.${{ github.run_number }}",
+                    "buildVersion": "${{ github.run_number }}",
+                    "date": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+                    "localizedDescription": "Build ${{ github.run_number }} from ${{ github.sha }}",
+                    "downloadURL": "https://github.com/piliotov/party-sync/releases/download/ios-latest/PartySync.ipa",
+                    "size": $size,
+                    "minOSVersion": "16.0"
+                  }
+                ],
+                "appPermissions": { "entitlements": [], "privacy": {} }
+              }
+            ],
+            "news": []
+          }
+          EOF
+          python3 -m json.tool /tmp/source.json > /dev/null
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -q --orphan sidestore
+          git rm -rfq . || true
+          cp /tmp/source.json source.json
+          git add -f source.json
+          git commit -qm "SideStore source for build ${{ github.run_number }}"
+          git push -f origin sidestore
+          git checkout -q -f ${{ github.sha }}
 
       # Saves the result to the ci-logs-ios branch so it can be read without a GitHub login.
       - name: Save build log

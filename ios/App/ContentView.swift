@@ -149,10 +149,21 @@ struct ContentView: View {
 struct BroadcastButton: UIViewRepresentable {
     func makeUIView(context: Context) -> RPSystemBroadcastPickerView {
         let picker = RPSystemBroadcastPickerView(frame: CGRect(x: 0, y: 0, width: 64, height: 64))
-        picker.preferredExtension = (Bundle.main.bundleIdentifier ?? "") + ".broadcast"
+        // Read the extension's real bundle ID: sideloading tools (SideStore) rename bundle IDs.
+        picker.preferredExtension = Self.extensionBundleID() ?? (Bundle.main.bundleIdentifier ?? "") + ".broadcast"
         picker.showsMicrophoneButton = false
         return picker
     }
 
     func updateUIView(_ uiView: RPSystemBroadcastPickerView, context: Context) {}
+
+    private static func extensionBundleID() -> String? {
+        guard let plugins = Bundle.main.builtInPlugInsURL,
+              let items = try? FileManager.default.contentsOfDirectory(at: plugins, includingPropertiesForKeys: nil)
+        else { return nil }
+        return items.lazy
+            .filter { $0.pathExtension == "appex" }
+            .compactMap { Bundle(url: $0)?.bundleIdentifier }
+            .first
+    }
 }

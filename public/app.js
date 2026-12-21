@@ -255,7 +255,7 @@ function connect() {
         role = msg.role;
         $('roleBadge').textContent = role === 'host' ? 'You are the host' : msg.name;
         $('hostControls').classList.toggle('hidden', role !== 'host');
-        $('share').classList.toggle('hidden', role !== 'host');
+        $('share').classList.remove('hidden'); // every phone can invite more phones
         break;
       case 'pong':
         onPong(msg);

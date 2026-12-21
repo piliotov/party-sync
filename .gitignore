@@ -9,3 +9,4 @@ android/build.log
 android/PartySync.apk
 ios/PartySync.xcodeproj/
 ios/**/Info.plist
+ios/build/
