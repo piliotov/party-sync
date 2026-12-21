@@ -7,7 +7,24 @@ in their browser.
 
 Apple Music can't be shared: iOS removes copy-protected audio from broadcasts.
 
-## Install (free Apple ID, needs a Mac once a week)
+## Install with SideStore (free, stays installed)
+
+SideStore re-signs the app on the iPhone in the background, so it never expires and no computer is
+needed after the first setup.
+
+1. On the iPhone: install **LocalDevVPN** from the App Store and connect it.
+2. On a computer (Windows/Mac/Linux): install **iloader** (Windows also needs iTunes from Apple),
+   plug in the iPhone and use it to install SideStore. Follow docs.sidestore.io.
+3. On the iPhone: Settings → Privacy & Security → **Developer Mode** on.
+4. In SideStore → Sources → **+** → add
+   `https://raw.githubusercontent.com/piliotov/party-sync/sidestore/source.json`, then install Party Sync.
+   (Or download `PartySync.ipa` from the ios-latest release and install it with SideStore's + button.)
+
+Keep LocalDevVPN connected and be on Wi-Fi now and then, so SideStore can refresh in the background.
+A free Apple ID allows 3 active apps *including extensions*: SideStore + Party Sync + its broadcast
+extension use all 3.
+
+## Install from Xcode instead (free Apple ID, needs a Mac once a week)
 
 1. On the Mac: `git clone https://github.com/piliotov/party-sync` (or download `PartySync-iOS.zip`
    from the **ios-latest** release, which already contains the Xcode project).
