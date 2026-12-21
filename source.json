@@ -1,0 +1,30 @@
+{
+  "name": "Party Sync",
+  "identifier": "com.piliotov.partysync.source",
+  "subtitle": "Turn every phone into one speaker",
+  "website": "https://github.com/piliotov/party-sync",
+  "apps": [
+    {
+      "name": "Party Sync",
+      "bundleIdentifier": "com.piliotov.partysync.ios",
+      "developerName": "Ilia Panayotov",
+      "subtitle": "Share what your iPhone plays with every phone in the room",
+      "localizedDescription": "Host a Party Sync room from your iPhone. Start a broadcast and whatever you play in Spotify or YouTube is streamed to every phone in the room, in sync. Apple Music can't be shared.",
+      "iconURL": "https://raw.githubusercontent.com/piliotov/party-sync/main/ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "tintColor": "#6C8CFF",
+      "versions": [
+        {
+          "version": "0.1.3",
+          "buildVersion": "3",
+          "date": "2026-12-21T14:35:03Z",
+          "localizedDescription": "Build 3 from 1f7c7927744ba31a8f9b871d3698c7e74ef69a2d",
+          "downloadURL": "https://github.com/piliotov/party-sync/releases/download/ios-latest/PartySync.ipa",
+          "size": 131118,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": { "entitlements": [], "privacy": {} }
+    }
+  ],
+  "news": []
+}
