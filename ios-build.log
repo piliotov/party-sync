@@ -1,0 +1,20 @@
+== xcode
+Xcode 26.6
+Build version 17F113
+== xcodegen
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/runner/work/party-sync/party-sync/ios/PartySync.xcodeproj
+== xcodebuild (device, unsigned)
+** BUILD SUCCEEDED **
+== Opus encoder test (Apple AudioToolbox on macOS)
+encoded 99 packets, 18812 bytes
+== decode with the web app's Opus decoder
+{"packets":99,"samples":95040,"rms":0.355,"freqHz":444.4}
+DECODE CHECK OK
+== unsigned Release build -> PartySync.ipa (SideStore signs it with your Apple ID)
+** BUILD SUCCEEDED **
+Broadcast.appex
+-rw-r--r--  1 runner  staff  131118 Dec 21 14:34 PartySync.ipa
+== exit code 0

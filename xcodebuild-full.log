@@ -1,0 +1,701 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project ios/PartySync.xcodeproj -target PartySync -sdk iphoneos -configuration Debug CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphoneos26.5
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'PartySync' in project 'PartySync'
+        ➜ Explicit dependency on target 'Broadcast' in project 'PartySync'
+    Target 'Broadcast' in project 'PartySync' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/party-sync/party-sync/ios/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 7066c826bef042a16d589f13b885e6d5
+Build description path: /Users/runner/work/party-sync/party-sync/ios/build/XCBuildData/7066c826bef042a16d589f13b885e6d5.xcbuilddata
+CreateBuildDirectory /Users/runner/work/party-sync/party-sync/ios/build
+    cd /Users/runner/work/party-sync/party-sync/ios/PartySync.xcodeproj
+    builtin-create-build-directory /Users/runner/work/party-sync/party-sync/ios/build
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/party-sync/party-sync/ios/PartySync.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync-3861078e292459e15f178834b639f06d-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/party-sync/party-sync/ios/PartySync.xcodeproj
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync-3861078e292459e15f178834b639f06d-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/party-sync/party-sync/ios/PartySync.xcodeproj
+    builtin-create-build-directory /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/party-sync/party-sync/ios/build/ExplicitPrecompiledModules
+    cd /Users/runner/work/party-sync/party-sync/ios/PartySync.xcodeproj
+    builtin-create-build-directory /Users/runner/work/party-sync/party-sync/ios/build/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/party-sync/party-sync/ios/build/EagerLinkingTBDs/Debug-iphoneos
+    cd /Users/runner/work/party-sync/party-sync/ios/PartySync.xcodeproj
+    builtin-create-build-directory /Users/runner/work/party-sync/party-sync/ios/build/EagerLinkingTBDs/Debug-iphoneos
+
+CreateBuildDirectory /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos
+    cd /Users/runner/work/party-sync/party-sync/ios/PartySync.xcodeproj
+    builtin-create-build-directory /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync.hmap (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync.DependencyStaticMetadataFileList (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync.DependencyMetadataFileList (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-project-headers.hmap (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-own-target-headers.hmap (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-generated-files.hmap (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-all-target-headers.hmap (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-all-non-framework-target-headers.hmap (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync_const_extract_protocols.json (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.SwiftFileList (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.SwiftConstValuesFileList (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.LinkFileList (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-OutputFileMap.json (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast_const_extract_protocols.json (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.SwiftFileList (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.SwiftConstValuesFileList (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.LinkFileList (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-OutputFileMap.json (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast.hmap (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast.DependencyStaticMetadataFileList (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast.DependencyMetadataFileList (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-project-headers.hmap (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-own-target-headers.hmap (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-generated-files.hmap (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-all-target-headers.hmap (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-all-non-framework-target-headers.hmap (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    write-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PlugIns (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /bin/mkdir -p /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PlugIns
+
+MkDir /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /bin/mkdir -p /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app
+
+MkDir /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /bin/mkdir -p /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex
+
+ProcessInfoPlistFile /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex/Info.plist /Users/runner/work/party-sync/party-sync/ios/Broadcast/Info.plist (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-infoPlistUtility /Users/runner/work/party-sync/party-sync/ios/Broadcast/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphoneos -requiredArchitecture arm64 -o /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex/Info.plist
+
+SwiftDriver Broadcast normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Broadcast -Onone @/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -Xfrontend -serialize-debugging-options -application-extension -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -F /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-generated-files.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-own-target-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-project-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/include -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-Swift.h -working-directory /Users/runner/work/party-sync/party-sync/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/SwiftShims-5IQD9V927DIIRSIT8PORR4KUO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_float-PSIXJKZKPTRRCYNU9MNDLUSN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stdarg-85D6PKR1FL47NLF432OZDNGA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-5D4646IGMLM33XJ6UDATT941J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ptrauth-2ORP71WESIUKKJFJPWQKPZF9Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stddef-2KIPPIRLS6N830UZRR774XBHP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-9H0CQW0PDWN6LTKMB3VN18I0V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ptrcheck-3QVRRVAIGK1BR0VGDDF8V19WI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stdbool-E75O97LRYZAFHAYUSI66NDGJM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_AvailabilityInternal-1BDE3YXQQ7D2BSHHLK5IVHUS4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_DarwinFoundation1-66S3Q9VX9VZEU5IQ1COMMKU1L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_DarwinFoundation2-31P71DEIC05M50GQPJTOXDJ8D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_limits-41TRR8U1DHY07EIT585H1WVQG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/sys_types-62CFVUO0BTY298W4MP8K5PBT5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stdint-26I3S9BVEQ3K88RS38SX3WMFT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_tgmath-49BVQJLFKGJTUJ2EN1MTP9MXV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-8PQIFEFIE15CXPZGODRCJ6FDH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_DarwinFoundation3-6A8XVS5VVKHMAHYJ6STAV1TQ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-BJ6CH92WQZI7RH2O0XNEDBR3E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_inttypes-52SA5QMST4TIY8C1ZIFXCKOKB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Darwin-5YGXFLTR4ABF5M8GD4TIS4LJT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/simd-EERS1DTHL6GFUW63LI2KVE770.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/MachO-5LU989UI1BEDUYBY86GW3RHML.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ObjectiveC-54PUB4TNDU12UR5CXNES372CA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/os_object-B3HV8VY0AL34BAIL5C7XGHDEH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/os_workgroup-DIXEAJJ02OEMEFQGPV1P2MSLN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Dispatch-9JX245RS7JGH8V1MO2E1R4CIL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Spatial-3OKR0IMYC59WIABPDWBED5XIC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/XPC-8N0815VN0UF6YTBTIC4QTV6HX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreFoundation-C7EF6OS29YIY2ZYAMP99YE241.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/dnssd-79B8YFC7SI7197YSEFM0GW2HJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/os-BAR8BELFWFCL1WO37JJYLZ3S8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreAudioTypes-5XQLCXVD91HEFVMQ4OUDQ8H5D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CFNetwork-BUPYFOM9XNUNGU9ETZ4CV7WL1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Security-CFQOZEH1SZ13L73GYU1SA102Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreGraphics-ET3BG64IRISZ1A0VRBVXM83OV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreAudio-1YGMJFFHLFS7MZKRCTIFCWTRD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Foundation-AT2DZOB04ULJMFD2BXJMBX3GM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ImageIO-EPSS1WVIU53F6H1HL2O92JIE0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreText-1750IMDM4U7KTUVAL69L2V8C5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/FileProvider-2BGCZXZJ0S5GNZNNVQ9XW6DT6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/OSLog-D4SGU2ORC7TC9NI9I1PBRPHCW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/IOSurface-CDR8VIC36W6HJML0I6T581615.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreMIDI-AB7K4GU6GBMOZ7TZBD75GL24F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/DataDetection-APD0NEPGWNUYALHVGX4PCV0MI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Network-7FE0J101Y1HJNK5QU9EB6W9RV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Metal-4IU6CIH4P1EL8Y2BLIEWZ7CUV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/UserNotifications-3XNEU6S0ZTRO1QKRZC8NVU4AM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-2ZXCQ5SRQ7CB8M2I0NS9HRPVO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/AVRouting-8K5T6SDHRY720KIG9YQXIIOZ5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Accessibility-EQD5YR10GUFLA1F2XMQ8CPFXL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreTransferable-CAYGI6V6QO253IFZMLAD424FR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/OpenGLES-BYIYEPM6RHOP2YJ74ZBTVBLQB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/AudioToolbox-478LF3VI06JLSWPDT4JFU45GJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/UIUtilities-10AJVH3NRUI9IHAGSFW0O8VDP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Symbols-A4K5L01HYCG5SDENXIDP90S7G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreVideo-E8AHHYZO8HGE6IGV0OQRRYJIO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreImage-5FBAKW7LO0YCEZZ2F0AIAPJL1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/QuartzCore-EV53B0YWIQP15AB8A28EY439B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreMedia-9DF0KGTD5XPUG2S4CDSNIWHUL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/SwiftUICore-69HH5IAOF19OVSENTHIE51QD2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/AVFAudio-EG29UYVU53UNIJMRXHLY9NGDT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/MediaToolbox-4N7CEX2C20IKASJ0UNLU5A571.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/UIKit-BU9IR35ZFXVLWULH92RGH7CWS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/AVFoundation-SF7D4ZNB8NRYZI2UTW3PA6KH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ReplayKit-1IP8TMPQ4HRL57W7TNSCP6GGJ.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Broadcast (in target 'Broadcast' from project 'PartySync')
+
+EmitSwiftModule normal arm64 (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftCompile normal arm64 Compiling\ ServerClock.swift /Users/runner/work/party-sync/party-sync/ios/Shared/ServerClock.swift (in target 'Broadcast' from project 'PartySync')
+SwiftCompile normal arm64 /Users/runner/work/party-sync/party-sync/ios/Shared/ServerClock.swift (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftCompile normal arm64 Compiling\ SampleHandler.swift /Users/runner/work/party-sync/party-sync/ios/Broadcast/SampleHandler.swift (in target 'Broadcast' from project 'PartySync')
+
+SwiftCompile normal arm64 /Users/runner/work/party-sync/party-sync/ios/Broadcast/SampleHandler.swift (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftCompile normal arm64 Compiling\ LiveStreamer.swift,\ OpusPacketEncoder.swift /Users/runner/work/party-sync/party-sync/ios/Broadcast/LiveStreamer.swift /Users/runner/work/party-sync/party-sync/ios/Shared/OpusPacketEncoder.swift (in target 'Broadcast' from project 'PartySync')
+SwiftCompile normal arm64 /Users/runner/work/party-sync/party-sync/ios/Broadcast/LiveStreamer.swift (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/party-sync/party-sync/ios/Shared/OpusPacketEncoder.swift (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Broadcast (in target 'Broadcast' from project 'PartySync')
+
+SwiftDriver\ Compilation\ Requirements Broadcast normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Broadcast -Onone @/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -Xfrontend -serialize-debugging-options -application-extension -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -F /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-generated-files.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-own-target-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-project-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/include -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-Swift.h -working-directory /Users/runner/work/party-sync/party-sync/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling SampleHandler.swift (in target 'Broadcast' from project 'PartySync')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ServerClock.swift (in target 'Broadcast' from project 'PartySync')
+
+Copy /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftmodule (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftmodule /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.swiftmodule/arm64-apple-ios.swiftmodule
+
+SwiftMergeGeneratedHeaders /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources/Broadcast-Swift.h /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-Swift.h (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-Swift.h -o /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources/Broadcast-Swift.h
+
+Copy /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftdoc (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftdoc /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.abi.json (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.abi.json /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftsourceinfo (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftsourceinfo /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+MkDir /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/unthinned (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /bin/mkdir -p /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/thinned (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /bin/mkdir -p /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/party-sync/party-sync/ios/App/Assets.xcassets (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/party-sync/party-sync/ios/App/Assets.xcassets --compile /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphoneos --bundle-identifier com.piliotov.partysync.ios --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app /Users/runner/work/party-sync/party-sync/ios/App/Assets.xcassets (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/party-sync/party-sync/ios/App/Assets.xcassets --compile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriverJobDiscovery normal arm64 Compiling LiveStreamer.swift, OpusPacketEncoder.swift (in target 'Broadcast' from project 'PartySync')
+
+SwiftDriver\ Compilation Broadcast normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Broadcast -Onone @/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -Xfrontend -serialize-debugging-options -application-extension -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -F /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-generated-files.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-own-target-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast-project-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/include -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-Swift.h -working-directory /Users/runner/work/party-sync/party-sync/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex/Broadcast normal (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O0 -L/Users/runner/work/party-sync/party-sync/ios/build/EagerLinkingTBDs/Debug-iphoneos -L/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -F/Users/runner/work/party-sync/party-sync/ios/build/EagerLinkingTBDs/Debug-iphoneos -F/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -filelist /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast_dependency_info.dat -e _NSExtensionMain -fapplication-extension -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.swiftmodule @/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast-linker-args.resp -o /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex/Broadcast
+
+ExtractAppIntentsMetadata (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.QAEs8q/Metal.xctoolchain --module-name Broadcast --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.piliotov.partysync.ios.broadcast --output /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex --target-triple arm64-apple-ios16.0 --binary-file /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex/Broadcast --dependency-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast_dependency_info.dat --stringsdata-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.SwiftFileList --metadata-file-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Objects-normal/arm64/Broadcast.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-21 14:33:57.207 appintentsmetadataprocessor[2194:9992] Starting appintentsmetadataprocessor export
+2026-12-21 14:33:57.219 appintentsmetadataprocessor[2194:9992] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex/Info.plist --temp-dir-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/ssu --bundle-id com.piliotov.partysync.ios.broadcast --product-path /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex --extracted-metadata-path /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex/Metadata.appintents --metadata-file-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/Broadcast.build/Broadcast.DependencyMetadataFileList --source-file /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex/Info.plist --archive-ssu-assets
+2026-12-21 14:33:57.317 appintentsnltrainingprocessor[2195:9994] Parsing options for appintentsnltrainingprocessor
+2026-12-21 14:33:57.318 appintentsnltrainingprocessor[2195:9994] Starting AppIntents SSU YAML Generation
+2026-12-21 14:33:57.329 appintentsnltrainingprocessor[2195:9994] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex
+
+Touch /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex (in target 'Broadcast' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /usr/bin/touch -c /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex
+
+SwiftDriver PartySync normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PartySync -Onone @/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -F /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-generated-files.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-own-target-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-project-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/include -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-Swift.h -working-directory /Users/runner/work/party-sync/party-sync/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_AvailabilityInternal-1APN4OZ48ZODDXHYIM1WUWVM5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_float-A0PPHKCHCKUDZ8SMU2HRNHJXZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ptrauth-73D8S6FEGA54IY0YKL5CRMAJ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stdbool-2UKCQ29IK1EUETGJXSOJKU5DG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stddef-2NROZ24UDUMRKSFORQYFWUFQE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stdarg-DWTWBAWT6KGQWJX0IS6GEY0BU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-59D9F6ULXBIFUHD0TM4BC2MK5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-EZEVEYBAMFAOB9Z9LXSXGRXOY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ptrcheck-4WQQK1OYLEBAAAO9WID1RQOBY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/SwiftShims-3MKGVXGIV73UB4XUX5DUUXN5V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_DarwinFoundation1-AFIE4FKMTL8MHGSN4NZ3AQ4GH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_limits-A1Q7YXD3OSHMGORL362IC3BQP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_DarwinFoundation2-D6ZYSBT1QIOUUZU9WSYQXQ5WA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_tgmath-CNEP65TQW9MQOCE9UFN0ANL6R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stdint-BHKXGXDRSYOPJAUYPJ8G9DFLG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/sys_types-C6063BAI5G1R266A4ZORW6HCM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-753YR3Z602DVXZLU29Q2LOXP1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-ELIEECW9KAYY6Z6Y6XFEZR8FN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_DarwinFoundation3-6W3TA1W4Z6WXZZISHWN9SLQIL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/_Builtin_inttypes-ETE502KXUK2IRELFDVOGJ21SY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Darwin-BMR79PTI423VMG5XWVJRIM821.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/simd-B6L79RL7KTWZ7UEMOKP5S7GK1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Spatial-8UPZD5D4RPEAF0LYWN8U0DPI4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ObjectiveC-6MJG2UKAA0FI86391XSPYJ89G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/MachO-1URLLBPNN7C55PORH93IA9LKV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/os_object-BNTPHNNBY4FK5DKCO6KDDBBLR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/os_workgroup-9R383FQ02AZHMY3S4HOJHOZ7H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Dispatch-5EYW8U9RML41XR7L5RJUTETFB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/dnssd-DSBUMTSWROC73FWW841HJJG6H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/XPC-2MRNWIBMIX7EXPRUTMB7R6TL6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreFoundation-A1QB8KK443MEXXDYFE5L5N3WR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/os-BJH6SX82GOMLWFDN1ZZOPSBKW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CFNetwork-EAV39VUWOG5IQFLG1Y5N8QF2O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreAudioTypes-7OFWBCPX8YST6JGQEBW7AQCGJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreGraphics-F0QQD1WFKDA6VBHD5TZZ6L8H6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Security-RB5ASP33E3VV7IZJ4BF1EZOY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreAudio-8LYBVO22QOJJRFUBH8CJV7VLO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Foundation-1JB2H6XSVBML4QFHXDHWUKTHY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ImageIO-EOBA8CCIWTFOASU5LUB4JJI0D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreText-4AU9IXT9PN4NFQK3ZSL5MJP42.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/UserNotifications-PC3HA1HYUSVTSFJ57CB8IDYX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreData-5V2L9Z0XF72GLYN6CBKAOWZZQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreMIDI-1RYFZ3NZPXQA5G8FYMIPGN270.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/UIUtilities-CV8CVDC850HQHI31DB29O41K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/OSLog-7ZZ4LMSYRK96AGYWAP831INHS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Symbols-7RPSZVPUJ3JN46F4A2O5NSC0E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/AudioToolbox-E7UJ3B7P3HPCCRR4GGRQP7540.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/DataDetection-4LYKPTOTMBEXT8MMAK1FGERRU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreTransferable-5TUR5Y4I5H1GVJGXK3CCTPIT7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Network-974FYFICSOZ73OJ9T1KZA4LME.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-1TPZQZZLRL0H6H4DCU1P471J5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/FileProvider-CZXRNRYJXVYIPIFN2ZVLMYODN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Accessibility-B2CGMTAGIWS9NN5SF1XIM4TYP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/AVRouting-8S3YG15M39PKTVSQR5GCR6GT7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/IOSurface-AZZW3JPYX0FBK10HWYP8UXSOX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/Metal-4TU3PV5Z9MUVBHGCB8UK6STJ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/OpenGLES-31H3WWHJT33AO2IWZM0D8P7EH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreVideo-DBO49WHOWN0PKP377TDRKFTZM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreMedia-3G5RFUQD4QBQ3OHA9LDWDJ9VB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/CoreImage-GF6VF6S869F97WDB2SIJIZ0P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/QuartzCore-E0PTBB585ACX3LBLNWLTLP956.pcm
+
+LinkAssetCatalog /Users/runner/work/party-sync/party-sync/ios/App/Assets.xcassets (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app --plist-output /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Assets.car (in target 'PartySync' from project 'PartySync')
+note: Emplaced /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/AppIcon76x76@2x~ipad.png (in target 'PartySync' from project 'PartySync')
+note: Emplaced /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/AppIcon60x60@2x.png (in target 'PartySync' from project 'PartySync')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/MediaToolbox-6R0Y9HKWVFVHTBTWFLXNSDDZK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/AVFAudio-B17USY01VGTLJDVL3Y71WK27L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/UIKit-7QQ0SKWGLN17OHGPGKDTVI4SV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/SwiftUICore-BUX9IXXQNSZLN5MGLCDPDUPA2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/AVFoundation-4096R52VPRNI5S1FBC8JHXVWR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/ReplayKit-EYAU2B9QXW5A1BMTL0TIRDFW6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules/SwiftUI-1J8A80UWEFSVGSRLCVWYL71AE.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PartySync (in target 'PartySync' from project 'PartySync')
+
+EmitSwiftModule normal arm64 (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftCompile normal arm64 Compiling\ ContentView.swift,\ OpusPacketEncoder.swift /Users/runner/work/party-sync/party-sync/ios/App/ContentView.swift /Users/runner/work/party-sync/party-sync/ios/Shared/OpusPacketEncoder.swift (in target 'PartySync' from project 'PartySync')
+SwiftCompile normal arm64 /Users/runner/work/party-sync/party-sync/ios/App/ContentView.swift (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/party-sync/party-sync/ios/Shared/OpusPacketEncoder.swift (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftCompile normal arm64 Compiling\ PartySyncApp.swift,\ ServerClock.swift /Users/runner/work/party-sync/party-sync/ios/App/PartySyncApp.swift /Users/runner/work/party-sync/party-sync/ios/Shared/ServerClock.swift (in target 'PartySync' from project 'PartySync')
+
+SwiftCompile normal arm64 /Users/runner/work/party-sync/party-sync/ios/App/PartySyncApp.swift (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/party-sync/party-sync/ios/Shared/ServerClock.swift (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PartySync' from project 'PartySync')
+
+SwiftCompile normal arm64 /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling PartySyncApp.swift, ServerClock.swift (in target 'PartySync' from project 'PartySync')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PartySync (in target 'PartySync' from project 'PartySync')
+
+SwiftDriver\ Compilation\ Requirements PartySync normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PartySync -Onone @/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -F /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-generated-files.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-own-target-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-project-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/include -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-Swift.h -working-directory /Users/runner/work/party-sync/party-sync/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/PartySync-Swift.h /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-Swift.h (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-Swift.h -o /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/PartySync-Swift.h
+
+Copy /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftmodule (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftmodule /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftdoc (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftdoc /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.abi.json (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.abi.json /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftsourceinfo (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftsourceinfo /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'PartySync' from project 'PartySync')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ContentView.swift, OpusPacketEncoder.swift (in target 'PartySync' from project 'PartySync')
+
+SwiftDriver\ Compilation PartySync normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PartySync -Onone @/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -F /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/party-sync/party-sync/ios/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-generated-files.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-own-target-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync-project-headers.hmap -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/include -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-Swift.h -working-directory /Users/runner/work/party-sync/party-sync/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PartySync normal (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O0 -L/Users/runner/work/party-sync/party-sync/ios/build/EagerLinkingTBDs/Debug-iphoneos -L/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -F/Users/runner/work/party-sync/party-sync/ios/build/EagerLinkingTBDs/Debug-iphoneos -F/Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos -filelist /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.swiftmodule @/Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync-linker-args.resp -o /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PartySync
+
+Copy /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PlugIns/Broadcast.appex /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/Broadcast.appex /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PlugIns
+
+ProcessInfoPlistFile /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Info.plist /Users/runner/work/party-sync/party-sync/ios/App/Info.plist (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-infoPlistUtility /Users/runner/work/party-sync/party-sync/ios/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PlugIns/Broadcast.appex -requiredArchitecture arm64 -o /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.QAEs8q/Metal.xctoolchain --module-name PartySync --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.piliotov.partysync.ios --output /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app --target-triple arm64-apple-ios16.0 --binary-file /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PartySync --dependency-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync_dependency_info.dat --stringsdata-file /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.SwiftFileList --metadata-file-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/Objects-normal/arm64/PartySync.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-21 14:34:11.218 appintentsmetadataprocessor[2441:10775] Starting appintentsmetadataprocessor export
+2026-12-21 14:34:11.224 appintentsmetadataprocessor[2441:10775] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PartySync --scan-folder /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Frameworks --scan-folder /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PlugIns --scan-folder /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/SystemExtensions --scan-folder /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.QAEs8q/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ValidateEmbeddedBinary /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PlugIns/Broadcast.appex (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/PlugIns/Broadcast.appex -info-plist-path /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Info.plist
+
+AppIntentsSSUTraining (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Info.plist --temp-dir-path /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/ssu --bundle-id com.piliotov.partysync.ios --product-path /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app --extracted-metadata-path /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Metadata.appintents --metadata-file-list /Users/runner/work/party-sync/party-sync/ios/build/PartySync.build/Debug-iphoneos/PartySync.build/PartySync.DependencyMetadataFileList --source-file /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app/Info.plist --archive-ssu-assets
+2026-12-21 14:34:11.283 appintentsnltrainingprocessor[2450:10791] Parsing options for appintentsnltrainingprocessor
+2026-12-21 14:34:11.285 appintentsnltrainingprocessor[2450:10791] Starting AppIntents SSU YAML Generation
+2026-12-21 14:34:11.286 appintentsnltrainingprocessor[2450:10791] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app
+
+Validate /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    builtin-validationUtility /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app -shallow-bundle -infoplist-subpath Info.plist
+warning: All interface orientations must be supported unless the app requires full screen. (in target 'PartySync' from project 'PartySync')
+
+Touch /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app (in target 'PartySync' from project 'PartySync')
+    cd /Users/runner/work/party-sync/party-sync/ios
+    /usr/bin/touch -c /Users/runner/work/party-sync/party-sync/ios/build/Debug-iphoneos/PartySync.app
+
+** BUILD SUCCEEDED **
+
